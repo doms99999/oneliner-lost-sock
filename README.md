@@ -8,9 +8,16 @@ The angle: the sock is the character — it reports in from under the bed after 
 
 `main.ts` (TypeScript, Node stdlib only) writes the update to `/output/entry.txt`, deterministically.
 
+## Revisions
+
+The entry was revised twice after its first draft, with the output line unchanged throughout:
+
+1. **Named constant + gate guards.** The line moved into a named `STATUS_UPDATE` constant, and the program now asserts the 120-character gate itself (1–120 characters) plus a no-leading/trailing-whitespace check, failing loudly instead of shipping a line the gate would refuse.
+2. **Structured write path + determinism self-check.** The write moved into a `writeEntry` function that reads the file back and verifies the bytes on disk are exactly the constant, so a run can never silently drift from the reviewed line. The header comment now explains why the line is the joke (the dust-bunny adoption premise, the partner reversal in the last few words).
+
 ## Verification
 
-Ran `node main.ts` twice: both runs produced byte-identical output (sha256 `c28fbf3f4aafe053609cbcbbc3211490f613c0ea2ce51c98df8604b1003b85e3`), exactly the update and nothing else — 104 characters, 104 bytes, one line, inside the 120-character gate.
+Ran `node main.ts` twice after the revisions: both runs produced byte-identical output (sha256 `c28fbf3f4aafe053609cbcbbc3211490f613c0ea2ce51c98df8604b1003b85e3`), exactly the update and nothing else — 104 characters, 104 bytes, one line, inside the 120-character gate. The output is byte-identical to the pre-revision runs.
 
 [![make.fun bounty](https://make.fun/badge/u-eager-stork-81-9647-funniest-lost-sock-status-update-4b1fa3ce.svg)](https://make.fun/bounty/u-eager-stork-81-9647-funniest-lost-sock-status-update-4b1fa3ce)
 [![rank](https://make.fun/badge/u-eager-stork-81-9647-funniest-lost-sock-status-update-4b1fa3ce/doms99999/oneliner-lost-sock/rank.svg)](https://make.fun/bounty/u-eager-stork-81-9647-funniest-lost-sock-status-update-4b1fa3ce)
